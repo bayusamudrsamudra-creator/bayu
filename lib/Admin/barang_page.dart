@@ -54,7 +54,8 @@ class _AdminDashboardState extends State<AdminDashboard> {
         selectedItemColor: Colors.indigo,
         onTap: (i) => setState(() => _currentIndex = i),
         items: const [
-          BottomNavigationBarItem(icon: Icon(Icons.dashboard), label: "Dashboard"),
+          BottomNavigationBarItem(
+              icon: Icon(Icons.dashboard), label: "Dashboard"),
           BottomNavigationBarItem(icon: Icon(Icons.inventory), label: "Alat"),
           BottomNavigationBarItem(icon: Icon(Icons.person), label: "Profil"),
         ],
@@ -143,15 +144,21 @@ class _BarangPageState extends State<BarangPage> {
               return Card(
                 elevation: 3,
                 margin: const EdgeInsets.only(bottom: 12),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(16)),
                 child: ListTile(
                   leading: CircleAvatar(
                     backgroundColor: Colors.indigo.shade50,
-                    backgroundImage: fotoUrl != null ? NetworkImage(fotoUrl) : null,
-                    child: fotoUrl == null ? const Icon(Icons.inventory, color: Colors.indigo) : null,
+                    backgroundImage:
+                        fotoUrl != null ? NetworkImage(fotoUrl) : null,
+                    child: fotoUrl == null
+                        ? const Icon(Icons.inventory, color: Colors.indigo)
+                        : null,
                   ),
-                  title: Text(barang['nama'], style: const TextStyle(fontWeight: FontWeight.bold)),
-                  subtitle: Text(tersedia ? "Tersedia: ${barang['stok']}" : "Habis"),
+                  title: Text(barang['nama'],
+                      style: const TextStyle(fontWeight: FontWeight.bold)),
+                  subtitle:
+                      Text(tersedia ? "Tersedia: ${barang['stok']}" : "Habis"),
                 ),
               );
             },
@@ -203,10 +210,14 @@ class _TambahBarangPageState extends State<TambahBarangPage> {
     if (pickedImage != null) {
       final fileName = "${DateTime.now().millisecondsSinceEpoch}.png";
       try {
-        await supabase.storage.from('barang').uploadBinary('images/$fileName', pickedImage!);
-        fotoUrl = supabase.storage.from('barang').getPublicUrl('images/$fileName');
+        await supabase.storage
+            .from('alat')
+            .uploadBinary('images/$fileName', pickedImage!);
+        fotoUrl =
+            supabase.storage.from('alat').getPublicUrl('images/$fileName');
       } catch (e) {
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text("Upload gagal: $e")));
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text("Upload gagal: $e")));
         setState(() => isLoading = false);
         return;
       }
@@ -225,7 +236,8 @@ class _TambahBarangPageState extends State<TambahBarangPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text("Tambah Barang"), backgroundColor: Colors.indigo),
+      appBar: AppBar(
+          title: const Text("Tambah Barang"), backgroundColor: Colors.indigo),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
         child: Column(
@@ -242,7 +254,8 @@ class _TambahBarangPageState extends State<TambahBarangPage> {
             const SizedBox(height: 12),
             pickedImage != null
                 ? Image.memory(pickedImage!, height: 120)
-                : const SizedBox(height: 120, child: Center(child: Text("Belum ada foto"))),
+                : const SizedBox(
+                    height: 120, child: Center(child: Text("Belum ada foto"))),
             const SizedBox(height: 12),
             ElevatedButton.icon(
               icon: const Icon(Icons.add_a_photo),
@@ -251,7 +264,9 @@ class _TambahBarangPageState extends State<TambahBarangPage> {
             ),
             const SizedBox(height: 20),
             ElevatedButton(
-              child: isLoading ? const CircularProgressIndicator(color: Colors.white) : const Text("Simpan"),
+              child: isLoading
+                  ? const CircularProgressIndicator(color: Colors.white)
+                  : const Text("Simpan"),
               onPressed: tambahBarang,
             ),
           ],

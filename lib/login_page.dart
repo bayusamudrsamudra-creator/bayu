@@ -39,11 +39,8 @@ class _LoginPageState extends State<LoginPage> {
 
       final userId = res.user!.id;
 
-      final data = await auth
-          .from('user')
-          .select('role')
-          .eq('id', userId)
-          .maybeSingle();
+      final data =
+          await auth.from('user').select('role').eq('id', userId).maybeSingle();
 
       if (data == null) {
         ScaffoldMessenger.of(context).showSnackBar(
